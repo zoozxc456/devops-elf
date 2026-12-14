@@ -37,7 +37,7 @@ class UpdateTests(unittest.TestCase):
             result = self.command(mode, self.source / 'install.sh', '--bin-dir', bindir, '--no-path')
         else:
             result = self.command(mode, self.source / 'install.ps1', '-BinDir', bindir, '-NoPath')
-        self.assertIn('安裝版本：iap 0.4.1', result.stdout)
+        self.assertIn('安裝版本：iap 0.5.0', result.stdout)
         return bindir / ('iap' if mode == 'bash' else 'iap.ps1')
 
     def git(self, directory, *args):
@@ -53,16 +53,16 @@ class UpdateTests(unittest.TestCase):
         installed = [(mode, self.install(mode)) for mode in self.modes]
         for filename in ('iap', 'iap.ps1'):
             path = self.source / filename
-            path.write_text(path.read_text().replace('0.4.1', '0.4.2'))
+            path.write_text(path.read_text().replace('0.5.0', '0.5.1'))
         for filename in ('iap.bash', 'iap.ps1'):
             with (self.source / 'completions' / filename).open('a') as stream:
                 stream.write('\n# completion update marker\n')
         for mode, executable in installed:
             with self.subTest(mode=mode):
                 result = self.command(mode, executable, 'update')
-                self.assertIn('安裝版本：iap 0.4.2', result.stdout)
-                self.assertRegex(result.stdout, r'更新完成：iap 0\.4\.1.*→ iap 0\.4\.2')
-                self.assertIn('0.4.2', self.command(mode, executable, 'version').stdout)
+                self.assertIn('安裝版本：iap 0.5.1', result.stdout)
+                self.assertRegex(result.stdout, r'更新完成：iap 0\.5\.0.*→ iap 0\.5\.1')
+                self.assertIn('0.5.1', self.command(mode, executable, 'version').stdout)
                 completion = 'iap.bash' if mode == 'bash' else 'iap.ps1'
                 self.assertIn('completion update marker',
                               (executable.parent / '.iap/completions' / completion).read_text())
@@ -85,14 +85,14 @@ class UpdateTests(unittest.TestCase):
                        check=True, capture_output=True, timeout=20)
         for filename in ('iap', 'iap.ps1'):
             path = checkout / filename
-            path.write_text(path.read_text().replace('0.4.1', '0.4.2'))
+            path.write_text(path.read_text().replace('0.5.0', '0.5.1'))
         self.commit(checkout)
         self.git(checkout, 'push')
         for mode, executable in installed:
             with self.subTest(mode=mode):
                 result = self.command(mode, executable, 'update')
-                self.assertRegex(result.stdout, r'更新完成：iap 0\.4\.1.*→ iap 0\.4\.2')
-                self.assertIn('0.4.2', self.command(mode, executable, 'version').stdout)
+                self.assertRegex(result.stdout, r'更新完成：iap 0\.5\.0.*→ iap 0\.5\.1')
+                self.assertIn('0.5.1', self.command(mode, executable, 'version').stdout)
         # A dirty source must fail before changing either installed client.
         with (self.source / 'iap').open('a') as stream:
             stream.write('\n# local uncommitted change\n')

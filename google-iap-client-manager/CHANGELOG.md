@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-14
+
 
 ### Added
 - 背景 tunnel：`iap up <name>...`、`iap ps`、`iap down <name>|--all`、`iap logs <name> [-f]`（Bash / PowerShell），一個 console 可開多條、斷線自動重連、port 衝突與啟動失敗會回報且不留行程；fzf 選單支援 Tab 多選，PowerShell 選單支援逗號多選

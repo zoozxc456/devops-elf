@@ -84,7 +84,7 @@ if ($command -in @('setup','new')) {
     & "$runtimeRoot/scripts/setup.ps1" @setupOptions
     return
 }
-if ($command -in @('version','-v','--version')) { 'iap 0.4.1 (PowerShell)'; return }
+if ($command -in @('version','-v','--version')) { 'iap 0.5.0 (PowerShell)'; return }
 if ($command -in @('-h','--help','help')) {
     @'
 iap [name [gcloud/ssh arguments]]  互動選單或直接連線

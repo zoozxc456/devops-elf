@@ -141,7 +141,7 @@ class PowerShellTests(unittest.TestCase):
         bindir = self.root / "bin's directory"
         self.run_ps(ROOT / 'install.ps1', '-BinDir', bindir)
         self.run_ps(ROOT / 'install.ps1', '-BinDir', bindir)
-        self.assertIn('0.4.1', self.run_ps(bindir / 'iap.ps1', 'version').stdout)
+        self.assertIn('0.5.0', self.run_ps(bindir / 'iap.ps1', 'version').stdout)
         self.run_ps(bindir / 'iap.ps1', 'setup', '-Help')
         (bindir / 'iap.ps1').write_text('original')
         self.run_ps(ROOT / 'install.ps1', '-BinDir', bindir, ok=False)
